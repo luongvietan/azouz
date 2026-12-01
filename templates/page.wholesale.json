@@ -29,19 +29,19 @@
       "blocks": {
         "brazil_sweet": {
           "type": "coffee",
-          "settings": { "title": "Brazil Sweet", "notes": "Sweet caramel, chocolate and nuts" }
+          "settings": { "title": "Brazil Sweet", "notes": "Sweet caramel, chocolate and nuts", "supplied_photo": "brazil-sweet" }
         },
         "wadi_rum": {
           "type": "coffee",
-          "settings": { "title": "Wadi Rum Blend", "notes": "Dark chocolate, caramel and spice" }
+          "settings": { "title": "Wadi Rum Blend", "notes": "Dark chocolate, caramel and spice", "supplied_photo": "wadi-rum-blend" }
         },
         "colombia_popayan": {
           "type": "coffee",
-          "settings": { "title": "Colombia Popayan", "notes": "Caramel, vanilla and mandarin" }
+          "settings": { "title": "Colombia Popayan", "notes": "Caramel, vanilla and mandarin", "supplied_photo": "colombia-popayan" }
         },
         "colombia_espresso": {
           "type": "coffee",
-          "settings": { "title": "Colombia Espresso Roast", "notes": "Caramel, chocolate and tropical fruit" }
+          "settings": { "title": "Colombia Espresso Roast", "notes": "Caramel, chocolate and tropical fruit", "supplied_photo": "colombia-espresso-roast" }
         }
       },
       "block_order": ["brazil_sweet", "wadi_rum", "colombia_popayan", "colombia_espresso"],
