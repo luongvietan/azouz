@@ -1046,6 +1046,10 @@ cart-drawer[inert] {
   background-color: var(--color-on-accent);
 }
 
+.collection__grid .product-card__image--colombia {
+  object-fit: cover;
+}
+
 .wholesale-catalog__grid {
   margin: var(--space-lg) 0 0;
   padding: 0;

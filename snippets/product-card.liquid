@@ -20,6 +20,11 @@
   assign origin = custom.origin.value
   assign process = custom.process.value
   assign brews = custom.brew_methods.value
+  assign image_class = 'product-card__image'
+  case product.handle
+    when 'colombia-cardamom', 'colombia-cherry', 'colombia-mango', 'colombia-peach', 'colombia-strawberry'
+      assign image_class = image_class | append: ' product-card__image--colombia'
+  endcase
 
   assign ranged = false
   if product.price_min != product.price_max
@@ -32,7 +37,7 @@
     {%- render 'responsive-image',
       image: product.featured_image,
       alt: product.title,
-      class: 'product-card__image',
+      class: image_class,
       width: 600,
       sizes: '(min-width: 56em) 30vw, (min-width: 48em) 45vw, 90vw'
     -%}

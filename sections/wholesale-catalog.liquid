@@ -9,12 +9,22 @@
             {%- render 'responsive-image', image: block.settings.image, alt: alt,
               class: 'wholesale-catalog__image', width: 600,
               sizes: '(min-width: 75em) 22vw, (min-width: 40em) 45vw, 90vw' -%}
+          {%- elsif block.settings.supplied_photo != blank and block.settings.supplied_photo != 'none' -%}
+            {%- assign bag_photo = block.settings.supplied_photo | prepend: 'wholesale-' | append: '.jpg' -%}
+            <img
+              class="wholesale-catalog__image"
+              src="{{ bag_photo | asset_url }}"
+              alt="{{ block.settings.title | escape }}"
+              width="1024"
+              height="1536"
+              loading="lazy"
+              decoding="async">
           {%- endif -%}
           <h3>{{ block.settings.title | escape }}</h3>
           {%- if block.settings.notes != blank -%}
             <p>{{ block.settings.notes | escape }}</p>
           {%- endif -%}
-          <a class="button button--secondary" href="{{ section.settings.contact_link | default: '/pages/contact' | escape }}" aria-label="Contact us about {{ block.settings.title | escape }}">Contact us</a>
+          <a class="button button--secondary" href="{{ section.settings.contact_link | default: '/pages/contact' | escape }}" aria-label="Contact us for pricing on {{ block.settings.title | escape }}">Contact us for pricing</a>
         </li>
       {%- endfor -%}
     </ul>
@@ -36,6 +46,19 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Coffee name", "default": "Coffee name" },
         { "type": "image_picker", "id": "image", "label": "Bag photo" },
+        {
+          "type": "select",
+          "id": "supplied_photo",
+          "label": "Included bag photo",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "brazil-sweet", "label": "Brazil Sweet" },
+            { "value": "wadi-rum-blend", "label": "Wadi Rum Blend" },
+            { "value": "colombia-popayan", "label": "Colombia Popayan" },
+            { "value": "colombia-espresso-roast", "label": "Colombia Espresso Roast" }
+          ]
+        },
         { "type": "text", "id": "notes", "label": "Tasting notes" }
       ]
     }
